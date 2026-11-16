@@ -1,5 +1,7 @@
 # Interview test stand — runbook
 
+**SQL reference:** [SQL hints — 102 commented atomic examples](sql-hints/README.md) (PostgreSQL and ClickHouse; JOIN, NULL, CTE, windows, Data Quality and SLA).
+
 All data is synthetic. This is an interview demonstration and learning environment,
 not an Exness deployment. Commands run from the repository root on macOS/Linux.
 

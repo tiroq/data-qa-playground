@@ -1,5 +1,7 @@
 # Data QA Playground
 
+**SQL reference:** [SQL hints — 102 commented atomic examples](sql-hints/README.md) (PostgreSQL and ClickHouse; JOIN, NULL, CTE, windows, Data Quality and SLA).
+
 A hands-on lab for SQL diagnostics, trading-data reconciliation, and QA automation interview practice.
 
 ## Interview-day commands

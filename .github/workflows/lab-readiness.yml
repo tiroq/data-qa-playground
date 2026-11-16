@@ -20,8 +20,8 @@ jobs:
           python-version: "3.12"
       - name: Install test dependencies
         run: uv sync --group dev
-      - name: Smoke prepared fixtures and support fakes
-        run: uv run pytest -q tests/labs
+      - name: Run all fast test layers (including async)
+        run: bash ./test.sh fast
       - name: Start disposable PostgreSQL demo
         run: docker compose up -d --wait postgres
       - name: Check Session 01 original seed

@@ -2,6 +2,22 @@
 
 A hands-on lab for SQL diagnostics, trading-data reconciliation, and QA automation interview practice.
 
+## Interview-day commands
+
+See [INTERVIEW.md](INTERVIEW.md) for the complete test-stand runbook, all test
+layers, live/offline scenarios, ports and safe teardown.
+
+```bash
+./interview.sh offline        # standalone HTML fallback
+./interview.sh up             # independent live dashboard
+./interview.sh scenario clean # publish and verify a fresh run
+./test.sh fast                # fast test layers (no Docker)
+./lab.sh core up              # PostgreSQL + ClickHouse SQL lab
+./lab.sh unified up           # primary streaming lab
+```
+
+Choose one live stack at a time on a memory-constrained host.
+
 ## Prerequisites
 
 - Docker Engine / Docker Desktop with Docker Compose v2

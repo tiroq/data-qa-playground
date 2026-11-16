@@ -13,6 +13,7 @@ layers, live/offline scenarios, ports and safe teardown.
 ./interview.sh offline        # standalone HTML fallback
 ./interview.sh up             # independent live dashboard
 ./interview.sh scenario clean # publish and verify a fresh run
+./seed-clean.sh              # continuously publish clean batches (Ctrl+C)
 ./test.sh fast                # fast test layers (no Docker)
 ./lab.sh core up              # PostgreSQL + ClickHouse SQL lab
 ./lab.sh unified up           # primary streaming lab

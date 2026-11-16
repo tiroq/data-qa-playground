@@ -24,6 +24,22 @@ First-time image/connector downloads require network access. Do not build
 during the timed interview. If the live stack is unavailable, use the static
 HTML and label it **SIMULATION ONLY**.
 
+### Continuous clean data worker
+
+After starting the backup stack, run in a separate terminal:
+
+```bash
+./seed-clean.sh        # continuous, three-second pause between batches
+./seed-clean.sh 1      # continuous, one-second pause
+./seed-clean.sh 3 10   # ten clean batches, then exit
+```
+
+Each batch uses the existing producer and creates a new run ID with six
+synthetic events. The worker publishes only; DQ inspection remains independent.
+It stops on publication error or Ctrl+C and retains all persisted data.
+Actual cadence includes Docker/producer overhead; this is not a load benchmark.
+Stop the worker before shutting down the stack.
+
 ## 2. Root commands
 
 | Command | Purpose |
@@ -44,6 +60,7 @@ HTML and label it **SIMULATION ONLY**.
 | `./interview.sh pause-sink` / `./interview.sh resume-sink` | Controlled backup sink interruption |
 | `./interview.sh seed clean` / `./interview.sh check RUN_ID PASS` | Manual backup steps |
 | `./interview.sh offline` | Offline standalone HTML |
+| `./seed-clean.sh [seconds] [count]` | Independent foreground clean batch worker (default 3s, continuous) |
 | `./test.sh fast` | All fast Python suites (no Docker) |
 | `./test.sh integration` | Real PG/CH Testcontainers and HTTP worker |
 | `./test.sh kafka` | Real Kafka/CH Testcontainers |
